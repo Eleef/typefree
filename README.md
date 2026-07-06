@@ -1,10 +1,22 @@
 # Typefree
 
+[![CI](https://github.com/Eleef/typefree/actions/workflows/ci.yml/badge.svg)](https://github.com/Eleef/typefree/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Status](https://img.shields.io/badge/status-early%20MVP-f59e0b.svg)](#project-status)
+
+Use your Android phone as a fast input companion for Windows.
+
 Typefree turns an Android phone into a simple input companion for Windows. Pair the phone with the desktop app once, then speak or type on the phone and send the final text to the current cursor on the Windows PC.
 
 The project is Windows-first and local-network-first. It is not a remote desktop tool, not a cloud sync service, and not a general device-control framework.
 
-## What Works Today
+![Typefree prototype](docs/prototype/prototype1.png)
+
+## Why Typefree?
+
+Typing on a phone is often faster than setting up desktop dictation, switching input methods, or copying text through chat apps. Typefree keeps that loop local: phone input in, final text out at the Windows cursor.
+
+## Features
 
 - Android companion app with speech and text input.
 - Windows desktop helper built with Tauri.
@@ -14,13 +26,36 @@ The project is Windows-first and local-network-first. It is not a remote desktop
 - Clipboard fallback and clipboard-only mode for targets that reject direct input.
 - Diagnostics and local automation commands for development and support.
 
-## Current Boundaries
+## Project Status
+
+Typefree is an early MVP. The core Android-to-Windows final-text path exists, but distribution, installer signing, icons, screenshots, and broad app compatibility evidence are still being hardened.
+
+The next major exploration area is a separate phone-as-microphone mode. That mode is not implemented yet.
+
+## Boundaries
 
 - Windows 11 is the main supported desktop target.
 - Android is the only mobile companion in this repository.
 - Both devices should be on the same private LAN for the product flow.
 - Administrator windows, games, anti-cheat surfaces, and custom-rendered controls may reject text injection.
 - Typefree currently sends final text only. It does not stream live audio as a system microphone yet.
+
+## How It Works
+
+```text
+Android phone
+  speech or typed text
+      |
+      | same-LAN secure bridge
+      v
+Windows desktop helper
+  validates trusted session
+      |
+      v
+current Windows input target
+```
+
+The desktop remains in control of final delivery. It can use direct Unicode input, clipboard fallback, or clipboard-only mode depending on the target application and user settings.
 
 ## Repository Layout
 
@@ -41,7 +76,7 @@ The project is Windows-first and local-network-first. It is not a remote desktop
 - Flutter `3.41.x`.
 - Android SDK and platform tools when building or installing the mobile app.
 
-## Quick Start
+## Quick Start for Developers
 
 Install desktop dependencies and build the desktop frontend:
 
@@ -73,7 +108,7 @@ Build the Windows desktop helper:
 pnpm --dir apps/desktop tauri build
 ```
 
-## Pairing Flow
+## Product Flow
 
 1. Start the Windows desktop app and open the pairing page.
 2. Scan the QR code from the Android app.
@@ -106,14 +141,19 @@ The bridge commands are development tools. They do not replace manual validation
 - `docs/support/automation-command-harness.md` - local core harness.
 - `docs/support/bridge-command-system.md` - real-device command system.
 - `docs/release/public-mvp-packaging.md` - manual packaging runbook.
+- `ROADMAP.md` - public roadmap.
 
 ## Contributing
 
-See `CONTRIBUTING.md` for the development workflow and required checks.
+Issues and pull requests are welcome while the project is still early. Start with:
+
+- `CONTRIBUTING.md` for local development and checks.
+- `SECURITY.md` for private vulnerability reporting.
+- `tests/e2e/windows-delivery` for manual compatibility evidence.
 
 ## Security
 
-Please report security issues privately. See `SECURITY.md`.
+Please report security issues privately. Do not post pairing tokens, private keys, signing material, diagnostics with personal data, or raw transcripts in public issues.
 
 ## License
 
