@@ -1,0 +1,79 @@
+name: ci
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  pull_request:
+
+jobs:
+  schema-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate schema
+        run: node tools/validate_schema.mjs
+      - name: Check documentation baseline
+        shell: pwsh
+        run: ./tools/check_docs.ps1
+
+  rust-core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.94.1
+          components: rustfmt, clippy
+      - name: Rust fmt
+        run: cargo fmt --all --check
+      - name: Rust clippy
+        run: cargo clippy -p protocol --all-targets -- -D warnings
+      - name: Rust tests
+        run: cargo test -p protocol
+
+  flutter-mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.41.6
+      - name: Flutter pub get
+        working-directory: apps/mobile
+        run: flutter pub get
+      - name: Flutter format
+        working-directory: apps/mobile
+        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Flutter analyze
+        working-directory: apps/mobile
+        run: flutter analyze
+      - name: Flutter test
+        working-directory: apps/mobile
+        run: flutter test
+
+  desktop-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.3
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.94.1
+      - name: Install desktop dependencies
+        working-directory: apps/desktop
+        run: pnpm install
+      - name: Build desktop frontend
+        working-directory: apps/desktop
+        run: pnpm build
+      - name: Check desktop Tauri host
+        run: cargo check --manifest-path apps/desktop/src-tauri/Cargo.toml

@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "type": "hello",
+  "id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  "ts": 1710000001500,
+  "session_id": "22222222-2222-4222-8222-222222222222",
+  "seq": 1,
+  "device_id": "11111111-1111-4111-8111-111111111111",
+  "payload": {
+    "pairing_id": "33333333-3333-4333-8333-333333333333",
+    "client_caps": ["insert_text"],
+    "last_ack_seq": 0
+  },
+  "sig": ""
+}

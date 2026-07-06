@@ -1,0 +1,28 @@
+[package]
+name = "voiceinputbridge-desktop"
+version = "0.1.0"
+description = "Typefree desktop shell"
+authors = ["Typefree contributors"]
+edition = "2024"
+rust-version = "1.85"
+license.workspace = true
+repository.workspace = true
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+name = "voiceinputbridge_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-autostart = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+platform-windows = { path = "../../../crates/platform-windows" }
+voiceinput-core = { path = "../../../crates/core" }

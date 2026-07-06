@@ -1,0 +1,29 @@
+[package]
+name = "voiceinput-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license.workspace = true
+repository.workspace = true
+description = "Typefree core pairing, session, delivery, and configuration logic."
+
+[dependencies]
+base64 = "0.22"
+diagnostics = { path = "../diagnostics" }
+futures-util = "0.3"
+input = { path = "../input" }
+local-ip-address = "0.6"
+protocol = { path = "../protocol" }
+rcgen = "0.13"
+rustls-pemfile = "2.2"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "2.0"
+tokio = { version = "1.44", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-rustls = "0.26"
+tokio-tungstenite = "0.24"
+uuid = { version = "1.18", features = ["serde", "v4"] }
+
+[dev-dependencies]
+tempfile = "3.17"

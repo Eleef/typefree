@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "type": "hello_ack",
+  "id": "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+  "ts": 1710000001600,
+  "session_id": "22222222-2222-4222-8222-222222222222",
+  "seq": 1,
+  "device_id": "44444444-4444-4444-8444-444444444444",
+  "payload": {
+    "session_id": "22222222-2222-4222-8222-222222222222",
+    "server_caps": ["insert_text"],
+    "seq_start": 1
+  },
+  "sig": ""
+}

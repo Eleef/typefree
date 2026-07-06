@@ -1,0 +1,40 @@
+# Rust
+/target/
+**/target/
+
+# Node / pnpm
+**/node_modules/
+
+# Flutter / Dart
+.dart_tool/
+**/.dart_tool/
+**/build/
+
+# IDE / local state
+.idea/
+**/.idea/
+*.iml
+
+# Local automation and Codex artifacts
+.codex-run/
+.playwright-mcp/
+
+# Local config, signing, and secrets
+.env
+.env.*
+local.properties
+key.properties
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision
+
+# Generated coverage and logs
+coverage/
+**/coverage/
+*.log
+
+# OS noise
+Thumbs.db
+Desktop.ini

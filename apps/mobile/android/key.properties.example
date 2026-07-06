@@ -1,0 +1,6 @@
+# Copy this file to apps/mobile/android/key.properties for public tester builds.
+# Keep the real file out of version control.
+storeFile=release-upload.keystore
+storePassword=REPLACE_ME
+keyAlias=upload
+keyPassword=REPLACE_ME

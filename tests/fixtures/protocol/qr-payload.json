@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "pc_id": "44444444-4444-4444-8444-444444444444",
+  "pc_name": "Jiang-PC",
+  "endpoint": "wss://192.168.1.20:38473/ws",
+  "tls_spki_sha256": "cGNfc3BraV9zaGEyNTY",
+  "pair_token": "0123456789abcdef0123456789abcdef",
+  "expires_at": 1710000060000,
+  "cap": ["insert_text"],
+  "challenge": "pair-challenge-abc123"
+}

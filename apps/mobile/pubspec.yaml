@@ -1,0 +1,29 @@
+name: mobile
+description: "Typefree Android companion app."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  asn1lib: ^1.6.5
+  crypto: ^3.0.7
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cryptography: ^2.9.0
+  flutter_secure_storage: ^10.0.0
+  mobile_scanner: ^7.2.0
+  shared_preferences: ^2.5.3
+  uuid: ^4.5.3
+  x509: ^0.2.4+3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

@@ -1,0 +1,15 @@
+[package]
+name = "input"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license.workspace = true
+repository.workspace = true
+description = "Typefree input delivery strategy contracts."
+
+[dependencies]
+protocol = { path = "../protocol" }
+serde = { version = "1.0", features = ["derive"] }
+
+[dev-dependencies]
+serde_json = "1.0"

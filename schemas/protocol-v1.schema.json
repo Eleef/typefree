@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/voiceinput/protocol-v1.schema.json",
+  "title": "VoiceInput Protocol v1",
+  "oneOf": [
+    { "$ref": "#/$defs/PairRequestMessage" },
+    { "$ref": "#/$defs/PairAcceptMessage" },
+    { "$ref": "#/$defs/HelloMessage" },
+    { "$ref": "#/$defs/HelloAckMessage" },
+    { "$ref": "#/$defs/InsertTextMessage" },
+    { "$ref": "#/$defs/AckMessage" },
+    { "$ref": "#/$defs/ErrorMessage" }
+  ],
+  "$defs": {
+    "uuid": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "base64_or_base64url": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/_-]+={0,2}$"
+    },
+    "base64_or_empty": {
+      "type": "string",
+      "pattern": "^$|^[A-Za-z0-9+/_-]+={0,2}$"
+    },
+    "Capability": {
+      "type": "string",
+      "enum": ["insert_text"]
+    },
+    "MessageType": {
+      "type": "string",
+      "enum": [
+        "pair_request",
+        "pair_accept",
+        "hello",
+        "hello_ack",
+        "insert_text",
+        "ack",
+        "error"
+      ]
+    },
+    "ErrorCode": {
+      "type": "integer",
+      "enum": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        2001,
+        2002,
+        2003,
+        3001,
+        3002,
+        3003,
+        3004,
+        4001,
+        4002,
+        4003,
+        5001
+      ]
+    },
+    "MessageBase": {
+      "type": "object",
+      "required": ["v", "type", "id", "ts", "device_id", "payload", "sig"],
+      "properties": {
+        "v": { "const": 1 },
+        "type": { "$ref": "#/$defs/MessageType" },
+        "id": { "$ref": "#/$defs/uuid" },
+        "ts": { "type": "integer", "minimum": 0 },
+        "session_id": { "$ref": "#/$defs/uuid" },
+        "seq": { "type": "integer", "minimum": 1 },
+        "device_id": { "$ref": "#/$defs/uuid" },
+        "payload": { "type": "object" },
+        "sig": { "$ref": "#/$defs/base64_or_empty" }
+      },
+      "additionalProperties": false
+    },
+    "QrPayload": {
+      "type": "object",
+      "required": [
+        "v",
+        "pc_id",
+        "pc_name",
+        "endpoint",
+        "tls_spki_sha256",
+        "pair_token",
+        "expires_at",
+        "cap",
+        "challenge"
+      ],
+      "properties": {
+        "v": { "const": 1 },
+        "pc_id": { "$ref": "#/$defs/uuid" },
+        "pc_name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "endpoint": {
+          "type": "string",
+          "pattern": "^wss://[^/]+:38473/ws$"
+        },
+        "tls_spki_sha256": { "$ref": "#/$defs/base64_or_base64url" },
+        "pair_token": { "type": "string", "minLength": 16, "maxLength": 256 },
+        "expires_at": { "type": "integer", "minimum": 0 },
+        "cap": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Capability" },
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "challenge": { "type": "string", "minLength": 8, "maxLength": 128 }
+      },
+      "additionalProperties": false
+    },
+    "PairRequestPayload": {
+      "type": "object",
+      "required": [
+        "pair_token",
+        "challenge",
+        "phone_pubkey",
+        "phone_name",
+        "app_version"
+      ],
+      "properties": {
+        "pair_token": { "type": "string", "minLength": 16, "maxLength": 256 },
+        "challenge": { "type": "string", "minLength": 8, "maxLength": 128 },
+        "phone_pubkey": { "$ref": "#/$defs/base64_or_base64url" },
+        "phone_name": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "app_version": { "type": "string", "minLength": 1, "maxLength": 32 }
+      },
+      "additionalProperties": false
+    },
+    "PairAcceptPolicy": {
+      "type": "object",
+      "required": ["max_text_chars"],
+      "properties": {
+        "max_text_chars": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4000
+        }
+      },
+      "additionalProperties": false
+    },
+    "PairAcceptPayload": {
+      "type": "object",
+      "required": ["pairing_id", "pc_pubkey", "server_time", "policy"],
+      "properties": {
+        "pairing_id": { "$ref": "#/$defs/uuid" },
+        "pc_pubkey": { "$ref": "#/$defs/base64_or_base64url" },
+        "server_time": { "type": "integer", "minimum": 0 },
+        "policy": { "$ref": "#/$defs/PairAcceptPolicy" }
+      },
+      "additionalProperties": false
+    },
+    "HelloPayload": {
+      "type": "object",
+      "required": ["pairing_id", "client_caps", "last_ack_seq"],
+      "properties": {
+        "pairing_id": { "$ref": "#/$defs/uuid" },
+        "client_caps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Capability" },
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "required_server_caps": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "uniqueItems": true
+        },
+        "last_ack_seq": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "HelloAckPayload": {
+      "type": "object",
+      "required": ["session_id", "server_caps", "seq_start"],
+      "properties": {
+        "session_id": { "$ref": "#/$defs/uuid" },
+        "server_caps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/Capability" },
+          "minItems": 1,
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "seq_start": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "InsertTextPayload": {
+      "type": "object",
+      "required": ["text", "mode", "target"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "mode": { "const": "commit" },
+        "target": { "const": "focused" }
+      },
+      "additionalProperties": false
+    },
+    "AckPayload": {
+      "type": "object",
+      "required": ["ack_seq", "ack_id"],
+      "properties": {
+        "ack_seq": { "type": "integer", "minimum": 1 },
+        "ack_id": { "$ref": "#/$defs/uuid" }
+      },
+      "additionalProperties": false
+    },
+    "ErrorPayload": {
+      "type": "object",
+      "required": ["code", "message", "retryable"],
+      "properties": {
+        "code": { "$ref": "#/$defs/ErrorCode" },
+        "message": { "type": "string", "minLength": 1, "maxLength": 256 },
+        "retryable": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "PairRequestMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/MessageBase" },
+        {
+          "properties": {
+            "type": { "const": "pair_request" },
+            "payload": { "$ref": "#/$defs/PairRequestPayload" }
+          }
+        }
+      ]
+    },
+    "PairAcceptMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/MessageBase" },
+        {
+          "properties": {
+            "type": { "const": "pair_accept" },
+            "payload": { "$ref": "#/$defs/PairAcceptPayload" }
+          }
+        }
+      ]
+    },
+    "HelloMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/MessageBase" },
+        {
+          "required": ["session_id", "seq"],
+          "properties": {
+            "type": { "const": "hello" },
+            "payload": { "$ref": "#/$defs/HelloPayload" }
+          }
+        }
+      ]
+    },
+    "HelloAckMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/MessageBase" },
+        {
+          "required": ["session_id", "seq"],
+          "properties": {
+            "type": { "const": "hello_ack" },
+            "payload": { "$ref": "#/$defs/HelloAckPayload" }
+          }
+        }
+      ]
+    },
+    "InsertTextMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/MessageBase" },
+        {
+          "required": ["session_id", "seq"],
+          "properties": {
+            "type": { "const": "insert_text" },
+            "payload": { "$ref": "#/$defs/InsertTextPayload" }
+          }
+        }
+      ]
+    },
+    "AckMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/MessageBase" },
+        {
+          "required": ["session_id", "seq"],
+          "properties": {
+            "type": { "const": "ack" },
+            "payload": { "$ref": "#/$defs/AckPayload" }
+          }
+        }
+      ]
+    },
+    "ErrorMessage": {
+      "allOf": [
+        { "$ref": "#/$defs/MessageBase" },
+        {
+          "properties": {
+            "type": { "const": "error" },
+            "payload": { "$ref": "#/$defs/ErrorPayload" }
+          },
+          "dependentRequired": {
+            "session_id": ["seq"],
+            "seq": ["session_id"]
+          }
+        }
+      ]
+    }
+  }
+}

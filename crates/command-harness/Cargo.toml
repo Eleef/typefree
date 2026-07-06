@@ -1,0 +1,17 @@
+[package]
+name = "voiceinput-command-harness"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license.workspace = true
+repository.workspace = true
+description = "Typefree local automation command harness."
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+input = { path = "../input" }
+protocol = { path = "../protocol" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+uuid = { version = "1.18", features = ["v4"] }
+voiceinput-core = { path = "../core" }

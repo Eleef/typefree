@@ -1,0 +1,21 @@
+[package]
+name = "platform-windows"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license.workspace = true
+repository.workspace = true
+description = "Typefree Windows input and clipboard integration."
+
+[dependencies]
+input = { path = "../input" }
+windows = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_System_DataExchange",
+  "Win32_System_Memory",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+protocol = { path = "../protocol" }

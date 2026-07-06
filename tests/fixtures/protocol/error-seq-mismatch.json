@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "type": "error",
+  "id": "88888888-8888-4888-8888-888888888888",
+  "ts": 1710000003000,
+  "session_id": "22222222-2222-4222-8222-222222222222",
+  "seq": 4,
+  "device_id": "44444444-4444-4444-8444-444444444444",
+  "payload": {
+    "code": 3003,
+    "message": "Sequence mismatch for current session.",
+    "retryable": true
+  },
+  "sig": ""
+}

@@ -1,0 +1,21 @@
+[package]
+name = "diagnostics"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license.workspace = true
+repository.workspace = true
+description = "Typefree diagnostics redaction and storage utilities."
+
+[dependencies]
+base64 = "0.22"
+input = { path = "../input" }
+protocol = { path = "../protocol" }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+thiserror = "1.0"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+
+[dev-dependencies]
+tempfile = "3.17"
